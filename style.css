@@ -37,7 +37,7 @@ body {
 /* -----------------------------------------------------------
    SMALL METAL BOWL OF CHUTNEY
 ----------------------------------------------------------- */
-.bowl { position: absolute; top: 5%; left: 46%; width: 17%; aspect-ratio: 1/1; z-index: 2; }
+.bowl { position: absolute; top: 15%; left: 46%; width: 17%; aspect-ratio: 1/1; z-index: 2; }
 
 .bowl-rim {
   position: absolute; inset: 0; border-radius: 50%;
@@ -46,13 +46,13 @@ body {
 }
 
 .chutney {
-  position: absolute; top: 14%; left: 14%; width: 72%; height: 72%; border-radius: 50%;
+  position: absolute; top: 20%; left: 14%; width: 72%; height: 72%; border-radius: 50%;
   background: radial-gradient(circle at 40% 35%, #9a3a20, #6f2312 55%, #4a160a 100%);
   box-shadow: inset 0 3px 6px rgba(0,0,0,0.6), inset 0 -2px 3px rgba(255,150,80,0.15);
 }
 
 .chili-garnish {
-  position: absolute; top: 20%; left: 30%; width: 34%; height: 22%;
+  position: absolute; top: 30%; left: 30%; width: 34%; height: 22%;
   background: linear-gradient(120deg, #3d7a2c, #6ea83f);
   border-radius: 50% / 60% 60% 40% 40%;
   transform: rotate(-25deg);
@@ -67,7 +67,7 @@ body {
   position: absolute;
   left: 50%;
   top: 60%;
-  transform: translate(-50%, -50%) rotate(-4deg);
+  transform: translate(-50%, -50%) rotate(90deg);
   width: 58%;
   aspect-ratio: 300 / 460;
   z-index: 3;
@@ -158,18 +158,19 @@ body {
 .cinnamon i:last-child { right: -2%; }
 
 .bay-leaf {
-  position: absolute; width: 14%; height: 5%;
+  position: absolute; width: 14%; height: 5%; top: 60%; left: 50%;
+ 
   background: linear-gradient(100deg, #55702f, #2e4419);
   border-radius: 0% 60% 0% 60%;
   box-shadow: 0 2px 4px rgba(0,0,0,0.4);
   z-index: 6;
 }
 .bay-leaf::after {
-  content: ""; position: absolute; top: 50%; left: 6%; width: 88%; height: 1px;
+  content: ""; position: absolute; top: 60%; left: 6%; width: 88%; height: 1px;
   background: rgba(0,0,0,0.35); transform: translateY(-50%) rotate(-4deg);
 }
 .b1 { top: 13%; right: 9%; transform: rotate(-30deg); }
-.b2 { top: 79%; left: 34%; transform: rotate(15deg); }
+.b2 { top: 49%; left: 34%; transform: rotate(15deg); }
 
 .chili {
   position: absolute; width: 4.5%; height: 14%;
@@ -183,7 +184,7 @@ body {
   background: #4a7c33; border-radius: 30%;
 }
 .r-chili-1 { top: 9%;  left: 33%; transform: rotate(12deg); }
-.r-chili-2 { top: 68%; left: 60%; transform: rotate(20deg); height: 11%; }
+.r-chili-2 { top: 58%; left: 60%; transform: rotate(20deg); height: 11%; }
 
 /* -----------------------------------------------------------
    THE FRIED HILSA PIECE — one, centered on the rice
@@ -198,21 +199,38 @@ body {
   transform: rotate(-6deg);
 }
 
-.fish-crust {
+.fish-crust-wrapper {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-   width: 150px;
-      height: 150px;
-       border-radius: 4% 96% 45% 55% / 4% 45% 55% 96%;
-  
-  z-index: 1;
-
-  /* All original styling preserved */
-  background: radial-gradient(ellipse at 30% 25%, #e0a04a 0%, #c07a2a 30%, #8a4d16 62%, #5c300c 100%);
-  box-shadow: inset 0 -10px 16px rgba(0,0,0,0.55), inset 0 6px 10px rgba(255,210,140,0.3), 0 12px 20px rgba(0,0,0,0.5);
+  width: 196px;
+  height: 146px;
+  background: #2f1a09; /* border color */
+  clip-path: path("M 10.35 8.37 C 18.24 18.76, 91.43 126.47, 90.40 113.25 C 91.75 121.08, 141.71 119.17, 148.76 94.74 C 165.73 63.18, 145.40 36.17, 133.81 33.05 L 10.35 8.37 Z");
 }
 
+.fish-crust {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 170px;
+  height: 130px;
+  overflow: hidden;
+  z-index: 1;
+
+  background: radial-gradient(
+    ellipse at 30% 25%,
+    #e0a04a 0%,
+    #c07a2a 30%,
+    #8a4d16 62%,
+    #5c300c 100%
+  );
+
+  box-shadow:
+    inset 0 -10px 16px rgba(0,0,0,0.55),
+    inset 0 6px 10px rgba(255,210,140,0.3),
+    0 12px 20px rgba(0,0,0,0.5);
+
+  clip-path: path("M 14.33 15.94 C 15.81 37.10 85.58 122.00 88.51 112.12 C 89.75 119.30 136.03 117.55 142.54 95.13 C 158.28 66.19 139.44 41.43 128.71 38.56 C 123.05 28.14 10.00 8.00 14.33 15.94 Z");
+}
 
 /* thin cracks where the crust breaks, showing pale flesh beneath */
 .fish-crack {
@@ -228,11 +246,11 @@ body {
 
 .fish-tummy{
  position: absolute;
- top:8%;
- left: 12%;
+ top:17%;
+ left: 32%;
  z-index: 2;
-  width: 70px;
-      height: 70px;
+  width: 40px;
+      height: 40px;
       border: 2px solid rgb(0, 0, 0);
       background:
     radial-gradient(ellipse at 30% 22%, rgba(255,232,185,0.55), transparent 55%),
@@ -243,13 +261,13 @@ body {
 
 .fishbone {
   position: absolute;
-  top: 45%;
-  left: 45%;
+  top: 83px;
+  left: 85px;
   z-index: 30;
-  width: 70px;
+  width: 62px;
   height: 2px; /* একটি নির্দিষ্ট হাইট দিন */
-  background-color: #8d8d90;
-  transform: rotate(40deg);
+  background-color: darkslategrey;
+  transform: rotate(32deg);
 }
 
 /* -----------------------------------------------------------
