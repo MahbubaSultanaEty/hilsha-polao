@@ -218,9 +218,9 @@ body {
 
   background: radial-gradient(
     ellipse at 30% 25%,
-    #e0a04a 0%,
+    #a86e22 0%,
     #c07a2a 30%,
-    #8a4d16 62%,
+    #683203 62%,
     #5c300c 100%
   );
 
@@ -264,7 +264,7 @@ body {
   top: 83px;
   left: 85px;
   z-index: 30;
-  width: 62px;
+  width: 60px;
   height: 2px; /* একটি নির্দিষ্ট হাইট দিন */
   background-color: darkslategrey;
   transform: rotate(32deg);
