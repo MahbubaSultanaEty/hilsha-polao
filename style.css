@@ -68,29 +68,50 @@ body {
   left: 50%;
   top: 60%;
   transform: translate(-50%, -50%) rotate(-4deg);
-  width: 100%;
-  aspect-ratio: 1 / 1;
+  width: 58%;
+  aspect-ratio: 300 / 460;
   z-index: 3;
   animation: settle 6s ease-in-out infinite;
+  container-type: inline-size;
 }
 
-.platter-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.platter-body { fill: url(#woodFill); stroke: #0a0603; stroke-width: 1.5; }
-.platter-fin  { fill: #2e3d49; stroke: #0a0603; stroke-width: 1.5; }
-.platter-eye   { fill: #57636d; stroke: #2a1d0c; stroke-width: 1.5; }
-.platter-pupil { fill: #2e3d49; }
-.platter-gill  { fill: none; stroke: #000; stroke-width: 1.5; opacity: 0.4; }
+.platter-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 460px;
+  transform-origin: 0 0;
+  /* scales the fixed 300x460 path space to fill the responsive .platter box */
+  transform: scale(calc(100cqw / 300px));
+
+  background: radial-gradient(circle at 35% 25%, #2e3d49 0%, #abb1b6 45%, #57636d 100%);
+
+  clip-path: path("M150 10 C185 14 215 35 228 70 C238 100 246 140 246 185 C246 230 236 270 218 300 C205 325 195 350 185 372 C175 390 165 400 150 405 C135 400 125 390 115 372 C105 350 95 325 82 300 C64 270 54 230 54 185 C54 140 62 100 72 70 C85 35 115 14 150 10 Z M244 118 C268 128 288 140 294 152 C270 158 248 162 234 166 C238 148 240 132 244 118 Z M56 118 C32 128 12 140 6 152 C30 158 52 162 66 166 C62 148 60 132 56 118 Z M118 378 C108 398 88 412 66 442 L150 414 L234 442 C212 412 192 398 182 378 C172 392 162 398 150 398 C138 398 128 392 118 378 Z");
+}
+
+
+.platter-gill {
+  position: absolute;
+  top: 13%;
+  left: 36%;
+  width: 27%;
+  height: 4%;
+  border-bottom: 1.5px solid rgba(0,0,0,0.4);
+  border-radius: 50%;
+  z-index: 4;
+}
 
 /* -----------------------------------------------------------
    RICE MOUND — base gradient + JS-scattered grains
 ----------------------------------------------------------- */
 .rice-mound {
   position: absolute;
-  left: 24.3%;
-  top: 20%;
-  width: 30.3%;
-  height: 40.2%;
-  border-radius: 50%;
+  left: 23.3%;
+  top: 8%;
+  width: 51.3%;
+  height: 65.2%;
+  border-radius: 40%;
   overflow: hidden;
   z-index: 4;
   background:
@@ -101,6 +122,9 @@ body {
     inset 0 10px 25px rgba(0,0,0,0.45),
     inset 0 -6px 18px rgba(255,210,140,0.12);
 }
+
+
+
 
 /* one grain, positioned in JS via left/top/transform */
 .grain {
@@ -113,7 +137,7 @@ body {
    GARNISH: cinnamon quill, bay leaves, chilies
 ----------------------------------------------------------- */
 .cinnamon {
-  position: absolute; top: 62%; left: 20%; width: 13%; height: 4.4%;
+  position: absolute; top: 62%; left: 40%; width: 13%; height: 4.4%;
   transform: rotate(-20deg);
   z-index: 6;
 }
@@ -178,36 +202,55 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 42% 58% 65% 35% / 55% 45% 60% 40%;
+   width: 150px;
+      height: 150px;
+       border-radius: 4% 96% 45% 55% / 4% 45% 55% 96%;
+  
+  z-index: 1;
+
+  /* All original styling preserved */
   background: radial-gradient(ellipse at 30% 25%, #e0a04a 0%, #c07a2a 30%, #8a4d16 62%, #5c300c 100%);
-  box-shadow:
-    inset 0 -10px 16px rgba(0,0,0,0.55),
-    inset 0 6px 10px rgba(255,210,140,0.3),
-    0 12px 20px rgba(0,0,0,0.5);
+  box-shadow: inset 0 -10px 16px rgba(0,0,0,0.55), inset 0 6px 10px rgba(255,210,140,0.3), 0 12px 20px rgba(0,0,0,0.5);
 }
 
-.fish-tailfin {
-  position: absolute;
-  top: -12%;
-  right: 2%;
-  width: 34%;
-  height: 30%;
-  background: linear-gradient(200deg, #d9a24d, #8a4d16 70%);
-  clip-path: polygon(0% 100%, 22% 0%, 46% 32%, 70% 0%, 100% 42%, 55% 100%);
-  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
-  z-index: -1;
-}
 
 /* thin cracks where the crust breaks, showing pale flesh beneath */
 .fish-crack {
   position: absolute;
   height: 3px;
   border-radius: 3px;
+     
   background: linear-gradient(90deg, transparent, #f2e6c8 25%, #e9d8ad 70%, transparent);
   z-index: 2;
 }
 .fish-crack.c1 { top: 38%; left: 24%; width: 34%; transform: rotate(6deg); }
 .fish-crack.c2 { top: 58%; left: 44%; width: 22%; transform: rotate(-10deg); height: 2px; }
+
+.fish-tummy{
+ position: absolute;
+ top:8%;
+ left: 12%;
+ z-index: 2;
+  width: 70px;
+      height: 70px;
+      border: 2px solid rgb(0, 0, 0);
+      background:
+    radial-gradient(ellipse at 30% 22%, rgba(255,232,185,0.55), transparent 55%),
+    radial-gradient(ellipse at 72% 78%, rgba(60,34,8,0.55), transparent 60%),
+    #b6822f;
+      border-radius: 4% 96% 45% 55% / 4% 45% 55% 96%;
+}
+
+.fishbone {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  z-index: 30;
+  width: 70px;
+  height: 2px; /* একটি নির্দিষ্ট হাইট দিন */
+  background-color: #8d8d90;
+  transform: rotate(40deg);
+}
 
 /* -----------------------------------------------------------
    STEAM
@@ -227,7 +270,7 @@ body {
   width: 10px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(to top, rgba(255,255,255,0.55), rgba(255,255,255,0));
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.835), rgba(255,255,255,0));
   filter: blur(3px);
   opacity: 0;
   transform-origin: bottom center;
